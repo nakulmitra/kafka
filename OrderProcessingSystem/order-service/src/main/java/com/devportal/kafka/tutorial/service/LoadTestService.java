@@ -139,11 +139,11 @@ public class LoadTestService {
 			long responseTime = System.currentTimeMillis() - startTime;
 			JsonNode body = response.getBody();
 
-			if (body == null || !body.has("orderId")) {
+			if (body == null || !body.has("id")) {
 				throw new IllegalStateException("Create response does not contain orderId: " + body);
 			}
 
-			long orderId = body.get("orderId").asLong();
+			long orderId = body.get("id").asLong();
 			creationTimes.put(orderId, System.currentTimeMillis());
 			orderQueue.put(orderId);
 
